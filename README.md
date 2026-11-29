@@ -1,4 +1,4 @@
-# Nodemailer
+# Nodemailer Contact Form
 
 Contact form demo that sends each submission by email through Gmail using Nodemailer. A React form posts to an Express API, which emails the message to the configured address.
 
@@ -20,8 +20,8 @@ Contact form demo that sends each submission by email through Gmail using Nodema
 
 ### Installation
 ```bash
-git clone git@github.com:IgrPhillipe/nodemailer.git
-cd nodemailer/server
+git clone git@github.com:IgrPhillipe/nodemailer-contact-form.git
+cd nodemailer-contact-form/server
 yarn install
 cp .env.example .env
 cd ../client
