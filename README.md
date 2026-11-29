@@ -1,35 +1,58 @@
-This repository was created to demonstrate how to use nodemailer.
+# Nodemailer
 
-# Getting started
-To clone and run this application, you'll need [Git](https://git-scm.com/) and [Node.js](https://nodejs.org) installed on your computer. From your command line:
+Contact form demo that sends each submission by email through Gmail using Nodemailer. A React form posts to an Express API, which emails the message to the configured address.
+
+## Features
+- Contact form with name, email, phone, reason and message fields (UI in Portuguese)
+- Client-side validation for required fields, email format and phone pattern
+- `POST /contact` endpoint that formats the submission and emails it via Gmail
+- Sender and recipient are both the account set in `EMAIL`, with the selected reason as the subject
+
+## Tech Stack
+- **Frontend:** React 17, Create React App, Axios
+- **Backend:** Node.js, Express, Nodemailer, dotenv
+
+## Getting Started
+
+### Prerequisites
+- Node.js, Yarn
+- A Gmail account the server can sign in to
+
+### Installation
 ```bash
-# Clone this repository
-git clone https://github.com/IgrPhillipe/nodemailer.git
-
-#Go into the server
+git clone git@github.com:IgrPhillipe/nodemailer.git
 cd nodemailer/server
-```
-Before starting the server you need to create a dotenv file and add the following information:
-```bash
-EMAIL=<your email>
-PASSWORD=<your password>
-```
-Now you:
-```bash
-# Install dependencies
 yarn install
+cp .env.example .env
+cd ../client
+yarn install
+```
 
-# Run the server
+Fill in `server/.env`: the server loads it with dotenv when started from the `server` folder.
+- `EMAIL`: Gmail address used to send and receive the messages
+- `PASSWORD`: password or app password for that account
+- `PORT`: optional, defaults to `3001`; keep `3001`, since the client posts to `http://localhost:3001/contact`
+
+### Running
+```bash
+# Terminal 1: API on port 3001
+cd server
 node index.js
 
-# Open another terminal and go into the client
-cd nodemailer/client
-
-# Install dependencies
-yarn install
-
-# Run the client
+# Terminal 2: client on http://localhost:3000
+cd client
 yarn start
 ```
+Open `http://localhost:3000`, submit the form and check the inbox of the `EMAIL` account.
 
-Now you can go to ```http://localhost:3000/``` fill out the form, submit and check if you received the email.
+## Project Structure
+```text
+client/                React contact form (Create React App)
+server/index.js        Express app setup
+server/routes/         POST /contact route
+server/controllers/    builds the email body from the form data
+server/services/       Nodemailer Gmail transport
+```
+
+## Context
+Study project from June 2021, built to demonstrate how to send email with Nodemailer. No longer maintained.
